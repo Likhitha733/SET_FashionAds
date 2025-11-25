@@ -153,27 +153,10 @@ GET /api/ads
 - **4× throughput improvement** over synchronous approaches
 - User study (n=15) showed **73.3% preference** for context-aware ads
 
-## 🔬 Research Paper
-
-This project is part of a research thesis submitted to IEEE. The paper documents the architecture, evaluation methodology, and findings.
-
-**Citation:**
-```bibtex
-@inproceedings{bollu2024fashion,
-  title={Context-Aware Fashion Advertising via MCP and Text-to-Image Synthesis},
-  author={Bollu, Sai Likhitha},
-  booktitle={VIT M.Tech Thesis},
-  year={2024}
-}
-```
 
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 👤 Author
 
@@ -183,8 +166,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - Email: likhithabollu733@gmail.com
 
 ## 🙏 Acknowledgments
-
-- VIT (Vellore Institute of Technology) for providing resources
 - Google Cloud Platform for Vertex AI access
 - Research advisors and peer reviewers
 
@@ -198,3 +179,4 @@ For questions or issues, please:
 ---
 
 ⭐ If you find this project useful, please consider giving it a star!
+
