@@ -1,6 +1,7 @@
 """API tests that run without any AI keys: the LLM call is replaced by a stub."""
 import os
 import tempfile
+import uuid
 
 os.environ["DATABASE_URL"] = "sqlite:///" + os.path.join(tempfile.mkdtemp(), "test.db")
 os.environ.setdefault("JWT_SECRET_KEY", "test-secret")
@@ -10,6 +11,9 @@ from fastapi.testclient import TestClient  # noqa: E402
 from backend.api import main  # noqa: E402
 
 client = TestClient(main.app)
+
+# Generated per run so no fixed credential sits in the code.
+PW = uuid.uuid4().hex
 
 AD_REQUEST = {
     "product": {"name": "Linen Kurta", "type": "Kurta", "color": "Indigo",
@@ -21,7 +25,7 @@ AD_REQUEST = {
 }
 
 
-def token_for(username, password="secret1"):
+def token_for(username, password=PW):
     client.post("/register", json={"username": username, "password": password})
     r = client.post("/login", json={"username": username, "password": password})
     assert r.status_code == 200
@@ -35,11 +39,11 @@ def test_health():
 
 
 def test_register_login_and_duplicate():
-    r = client.post("/register", json={"username": "asha", "password": "secret1"})
+    r = client.post("/register", json={"username": "asha", "password": PW})
     assert r.status_code == 200
-    assert client.post("/register", json={"username": "asha", "password": "secret1"}).status_code == 400
-    assert client.post("/login", json={"username": "asha", "password": "wrong"}).status_code == 401
-    assert client.post("/register", json={"username": "short", "password": "abc"}).status_code == 400
+    assert client.post("/register", json={"username": "asha", "password": PW}).status_code == 400
+    assert client.post("/login", json={"username": "asha", "password": PW + "x"}).status_code == 401
+    assert client.post("/register", json={"username": "short", "password": PW[:3]}).status_code == 400
 
 
 def test_protected_routes_need_a_token():
