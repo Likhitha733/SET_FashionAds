@@ -1,71 +1,38 @@
-<<<<<<< HEAD
-# Core Backend
-fastapi
-uvicorn[standard]
-python-multipart
-python-dotenv
-pydantic
-sqlalchemy
+# Backend
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+sqlalchemy==2.0.23
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+python-dotenv==1.0.0
+pydantic==2.5.0
+httpx==0.25.2
 
-# Auth
-python-jose[cryptography]
-passlib[bcrypt]
+# Database
+alembic==1.12.1
 
-# AI Services (latest compatible versions)
-google-generativeai
-google-cloud-aiplatform
-google-auth
+# AI services
+google-generativeai==0.3.1
+google-cloud-aiplatform==1.38.0
+google-auth==2.23.4
+replicate
+fal-client
 
-# Image
-Pillow
-
-# Frontend
-streamlit
-requests
-
-# Data
-pandas
-numpy
-matplotlib
-
-pandas>=2.0.0
-plotly>=5.18.0
-scipy>=1.11.0
-numpy>=1.24.0
-openpyxl>=3.1.0
-=======
-# Core Backend
-fastapi
-uvicorn[standard]
-python-multipart
-python-dotenv
-pydantic
-sqlalchemy
-
-# Auth
-python-jose[cryptography]
-passlib[bcrypt]
-
-# AI Services (latest compatible versions)
-google-generativeai
-google-cloud-aiplatform
-google-auth
-
-# Image
-Pillow
+# Image processing
+Pillow==10.1.0
 
 # Frontend
-streamlit
-requests
+streamlit==1.28.1
+requests==2.31.0
 
-# Data
-pandas
-numpy
-matplotlib
-
-pandas>=2.0.0
+# Data and charts
+pandas==2.1.3
+numpy==1.26.2
+matplotlib==3.8.2
 plotly>=5.18.0
 scipy>=1.11.0
-numpy>=1.24.0
 openpyxl>=3.1.0
->>>>>>> c8a1801fa0719189cc3ca6f14040b5458bb614e3
+
+# Tests
+pytest>=7.4
