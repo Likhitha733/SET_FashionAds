@@ -502,9 +502,9 @@ Professional commercial photography, studio-quality lighting, high-resolution de
         image_base64 = None
         try:
             # Initialize Vertex AI
-            project_id = "modern-girder-476116-r2"
-            location = "us-central1"
-            credentials_path = "modern-girder-476116-r2-95f433f61923.json"
+            project_id = os.getenv("GOOGLE_CLOUD_PROJECT")
+            location = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
+            credentials_path = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
             
             credentials = service_account.Credentials.from_service_account_file(credentials_path)
             vertexai.init(project=project_id, location=location, credentials=credentials)

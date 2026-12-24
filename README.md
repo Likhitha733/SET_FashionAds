@@ -6,6 +6,16 @@
 
 An AI-powered system that generates personalized fashion advertisements using multimodal context including weather, location, events, and user preferences. This project combines text-to-image synthesis with context enrichment using Google Gemini and Stable Diffusion models.
 
+## 📸 Screenshots
+
+| Generate an ad | Generated ad |
+|---|---|
+| ![Generate ad](screenshots/03-generate-ad-image.png) | ![Generated ad](screenshots/04-generated-sample-ad-for-text.png) |
+| **A/B variants** | **Manage and search ads** |
+| ![Variants](screenshots/08-generating-variants.png) | ![Manage ads](screenshots/07-search-manage-ads.png) |
+
+More screens (sign-up, templates, download) are in the [`screenshots/`](screenshots/) folder.
+
 ## 🎯 Features
 
 - **Multimodal Ad Generation**: Create fashion ads from product descriptions and images
@@ -58,13 +68,7 @@ pip install -r requirements.txt
 
 4. **Set up environment variables**
 
-Create a `.env` file in the `backend` directory:
-```bash
-GCP_PROJECT_ID=your-project-id
-VERTEX_AI_LOCATION=us-central1
-GEMINI_API_KEY=your-gemini-api-key
-DATABASE_URL=sqlite:///./ads.db
-```
+Copy [`.env.example`](.env.example) to `backend/.env` and fill in your own keys. The service-account JSON for Vertex AI goes anywhere outside the repo; point `GOOGLE_APPLICATION_CREDENTIALS` at it. `.env` and key files are listed in `.gitignore`, so they are never committed.
 
 ## 🏃‍♂️ Running the Application
 
@@ -72,7 +76,7 @@ DATABASE_URL=sqlite:///./ads.db
 
 **Terminal 1 - Start FastAPI Backend:**
 ```bash
-cd backend
+cd backend/api
 uvicorn main:app --reload --port 8000
 ```
 
@@ -87,27 +91,23 @@ streamlit run app.py
 
 Frontend will be available at: `http://localhost:8501`
 
-### Method 2: Run with Docker (Coming Soon)
-
-```bash
-docker-compose up --build
-```
-
 ## 📁 Project Structure
 
 ```
 SET_FashionAds/
 ├── backend/
-│   ├── main.py              # FastAPI application
-│   ├── models/              # Data models
-│   ├── services/            # Business logic
-│   ├── api/                 # API endpoints
-│   └── requirements.txt     # Python dependencies
-├── frontend/
-│   └── streamlit_app/
-│       └── app.py           # Streamlit UI
-├── data/                    # Sample data and datasets
-├── docs/                    # Documentation
+│   ├── api/                 # FastAPI app (main.py) and services: LLM, image, A/B testing, analytics, export
+│   ├── db/                  # SQLAlchemy models and database setup
+│   ├── mcp/                 # MCP context server
+│   ├── sources/             # Weather and geo context sources
+│   ├── try_on/              # Virtual try-on server
+│   ├── services/, utils/    # Data loading and error handling
+│   └── requirements.txt
+├── frontend/streamlit_app/  # Streamlit UI (app.py, api.py)
+├── data/                    # Evaluation and benchmark CSVs
+├── docs/                    # M.Tech thesis (LaTeX source and PDF)
+├── screenshots/             # UI screenshots
+├── .env.example             # Environment variables template
 └── README.md
 ```
 
@@ -129,10 +129,14 @@ Content-Type: application/json
 }
 ```
 
-### Get Ad History
-```http
-GET /api/ads
-```
+### Other endpoints
+- `POST /register`, `POST /login`: JWT sign-up and sign-in
+- `POST /api/generate-ad-with-image`: generate from a reference image
+- `POST /api/generate-ab-variants`, `GET /api/ab-test/{parent_ad_id}/compare`: A/B variants
+- `GET /api/my-ads`, `GET /api/search-ads`: ad history and search
+- `GET /api/my-analytics`, `GET /api/dashboard-summary`: analytics
+
+Full interactive docs are at `/docs` once the backend is running.
 
 ## 🛠️ Technologies Used
 
@@ -171,10 +175,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📞 Support
 
-For questions or issues, please:
-1. Check the [API Documentation](http://localhost:8000/docs) when running locally
-2. Open an issue on GitHub
-3. Contact via email: likhithabollu733@gmail.com
+Questions or issues: open an issue on GitHub or email likhithabollu733@gmail.com.
 
 ---
 

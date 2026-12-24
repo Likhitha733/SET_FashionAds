@@ -1,9 +1,26 @@
-echo venv/ > .gitignore
-echo *.db >> .gitignore
-echo .env >> .gitignore
-echo credentials.json >> .gitignore
-echo *.key >> .gitignore
-echo *.json >> .gitignore
-echo __pycache__/ >> .gitignore
-echo node_modules/ >> .gitignore
-echo logs/ >> .gitignore
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets: never commit these
+.env
+*.key
+credentials.json
+*-[0-9a-f]*.json
+
+# Local data
+*.db
+uploads/
+logs/
+
+# LaTeX build files
+*.aux
+*.toc
+*.bbl
+*.blg
+*.log
+*.out
+
+node_modules/
