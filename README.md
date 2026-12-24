@@ -110,7 +110,7 @@ SET_FashionAds/
 │   ├── services/, utils/    # Data loading and error handling
 │   └── requirements.txt
 ├── frontend/streamlit_app/  # Streamlit UI (app.py, api.py)
-├── data/                    # Evaluation and benchmark CSVs
+├── data/                    # Synthetic sample CSVs for the demo dashboard
 ├── docs/                    # M.Tech thesis (LaTeX source and PDF)
 ├── screenshots/             # UI screenshots
 ├── .env.example             # Environment variables template
@@ -157,12 +157,7 @@ Full interactive docs are at `/docs` once the backend is running.
 
 ## 📈 Evaluation Results
 
-- Evaluated across **80 diverse scenarios**
-- **97.0% generation success rate**
-- **26.3s mean latency** for complete ad generation
-- **4× throughput improvement** over synchronous approaches
-- User study (n=15) showed **73.3% preference** for context-aware ads
-
+See [Performance Metrics](#-performance-metrics) above for the reported figures and what the repo can and can't reproduce.
 
 ## 📝 License
 
