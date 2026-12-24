@@ -134,34 +134,6 @@ def analyze_reference_image_detailed(image_b64: str) -> str:
         logger.error(f"Reference image analysis error: {str(e)}")
         return "Professional fashion product photography with high-quality studio lighting, clean white background, centered composition, vibrant colors, and detailed texture showcase for premium brand aesthetic appeal."
 
-def generate_fake_metrics(ad_id: int, created_at: datetime):
-    """Generate realistic fake metrics that grow over time"""
-    # Calculate ad age in hours
-    age_hours = (datetime.now() - created_at).total_seconds() / 3600
-    
-    # Base metrics scale with age (but cap at 30 days)
-    age_factor = min(age_hours / 24, 30)
-    
-    # Random multipliers for variety
-    viral_factor = random.uniform(0.5, 2.5)
-    
-    # Generate metrics
-    base_views = int(100 * age_factor * viral_factor)
-    views = base_views + random.randint(0, int(base_views * 0.3))
-    
-    ctr = random.uniform(2.0, 8.0)  # 2-8% CTR
-    clicks = int(views * (ctr / 100))
-    
-    cvr = random.uniform(1.5, 5.0)  # 1.5-5% conversion rate
-    conversions = int(clicks * (cvr / 100))
-    
-    return {
-        "views": max(views, 50),  # Minimum 50 views
-        "clicks": max(clicks, 2),  # Minimum 2 clicks
-        "conversions": max(conversions, 0),
-        "ctr": round(ctr, 2),
-        "cvr": round(cvr, 2)
-    }
 
 def generate_image_prompt(product, preferences):
     """Generate basic image prompt from product info"""
@@ -387,13 +359,6 @@ def generate_ad(
         db.commit()
         db.refresh(new_ad)
         
-        # ✅ ADD: Generate initial fake metrics
-        metrics = generate_fake_metrics(new_ad.id, new_ad.created_at)
-        new_ad.views = metrics["views"]
-        new_ad.clicks = metrics["clicks"]
-        new_ad.conversions = metrics["conversions"]
-        new_ad.last_metrics_update = datetime.now()
-        db.commit()
         
         # Return only available fields for the text-only endpoint
         return {
@@ -554,12 +519,6 @@ Professional commercial photography, studio-quality lighting, high-resolution de
         db.commit()
         db.refresh(db_ad)
         
-        # Generate fake metrics
-        metrics = generate_fake_metrics(db_ad.id, db_ad.created_at)
-        db_ad.views = metrics["views"]
-        db_ad.clicks = metrics["clicks"]
-        db_ad.conversions = metrics["conversions"]
-        db.commit()
         
         # ========== RETURN COMPLETE RESPONSE ==========
         return {
@@ -731,6 +690,9 @@ def get_my_analytics(
                 
                 return {
                     "success": True,
+                    "is_demo": True,
+                    "demo_note": "Charts use the sample data in data/mock_ad_performance_data.csv, not real traffic.",
+                    "your_ads": analytics_service.get_user_totals(user.id, db),
                     "data": {
                         "summary": summary,
                         "time_series": {
@@ -945,14 +907,6 @@ def get_my_ads(
     
     result = []
     for ad in ads:
-        # Refresh metrics if older than 1 hour
-        if not ad.last_metrics_update or (datetime.now() - ad.last_metrics_update).seconds > 3600:
-            metrics = generate_fake_metrics(ad.id, ad.created_at)
-            ad.views = metrics["views"]
-            ad.clicks = metrics["clicks"]
-            ad.conversions = metrics["conversions"]
-            ad.last_metrics_update = datetime.now()
-            db.commit()
         
         result.append({
             "id": ad.id,

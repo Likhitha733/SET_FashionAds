@@ -621,8 +621,17 @@ elif page == "📊 Analytics":
             if analytics_resp.status_code == 200:
                 analytics = analytics_resp.json()
 
-                # Debug: Print response to see structure
-                st.write("DEBUG - Response:", analytics)
+                if analytics.get("is_demo"):
+                    st.warning(
+                        "Demo data: these charts come from the sample file "
+                        "data/mock_ad_performance_data.csv, not from real people seeing your ads."
+                    )
+                    mine = analytics.get("your_ads", {})
+                    st.caption(
+                        f"Your ads so far (real counts): {mine.get('total_ads', 0)} ads, "
+                        f"{mine.get('total_views', 0)} views, {mine.get('total_clicks', 0)} clicks, "
+                        f"{mine.get('total_conversions', 0)} conversions."
+                    )
 
                 # Handle different response structures
                 if "data" in analytics:

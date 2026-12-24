@@ -73,3 +73,25 @@ def test_bad_request_is_rejected():
     headers = {"Authorization": "Bearer " + token_for("meera")}
     r = client.post("/api/generate-ad", json={"product": {"name": "x"}}, headers=headers)
     assert r.status_code == 422
+
+
+def test_tracking_counts_real_events(monkeypatch):
+    monkeypatch.setattr(main.llm_service, "generate_ad_text",
+                        lambda product, prefs: {"ad_text": "Cotton for the monsoon."})
+    headers = {"Authorization": "Bearer " + token_for("kavya")}
+    ad_id = client.post("/api/generate-ad", json=AD_REQUEST, headers=headers).json()["ad_id"]
+
+    # A new ad starts at zero: no made-up numbers.
+    ads = {a["id"]: a for a in client.get("/api/my-ads", headers=headers).json()["ads"]}
+    assert (ads[ad_id]["views"], ads[ad_id]["clicks"]) == (0, 0)
+
+    for _ in range(4):
+        assert client.post(f"/api/ads/{ad_id}/view", headers=headers).status_code == 200
+    assert client.post(f"/api/ads/{ad_id}/click", headers=headers).status_code == 200
+    assert client.post("/api/ads/999999/view", headers=headers).status_code == 404
+
+    stats = client.get(f"/api/ads/{ad_id}/analytics", headers=headers).json()
+    assert stats["views"] == 4 and stats["clicks"] == 1 and stats["ctr"] == 25.0
+
+    body = client.get("/api/my-analytics", headers=headers).json()
+    assert body["your_ads"]["total_views"] == 4
