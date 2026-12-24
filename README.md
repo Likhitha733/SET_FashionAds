@@ -158,6 +158,10 @@ Full interactive docs are at `/docs` once the backend is running.
 - User study (n=15) showed **73.3% preference** for context-aware ads
 
 
+## 📝 License
+
+MIT. See [LICENSE](LICENSE).
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
